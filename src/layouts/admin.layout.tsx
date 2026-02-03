@@ -1,3 +1,4 @@
+import Navbar from "@/components/Navbar";
 import { Navigate, Outlet } from "react-router"
 import { useSigninCheck } from "reactfire"
 
@@ -21,7 +22,12 @@ if (status==="success" && !signInCheckResult.signedIn) {
 }
 
   return (
-    <div><Outlet/></div>
+    <div>
+      <Navbar/>
+      <div className="container mx-auto p-4">
+        <Outlet/>
+      </div>
+    </div>
   )
 }
 export default AdminLayout

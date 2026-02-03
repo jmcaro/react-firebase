@@ -13,7 +13,7 @@ export const useAuthActions = () => {
   const [loading, setLoading] = useState(false);
 
  ////////////////////
- const login = async (data:{email:string, password:string, displayName:string}):Promise<AuthActionResponse> => {
+ const login = async (data:{email:string, password:string, displayName?:string}):Promise<AuthActionResponse> => {
   setLoading(true);
   try {
     const currentUser = await signInWithEmailAndPassword (auth, data.email, data.password);
@@ -38,10 +38,16 @@ export const useAuthActions = () => {
  }
 
 ///////////////////
- const register = async (data:{email:string, password:string}):Promise<AuthActionResponse>=>{
+ const register = async (data:{email:string, password:string, displayName:string}):Promise<AuthActionResponse>=>{
   setLoading(true);
   try {
-    await createUserWithEmailAndPassword(auth, data.email, data.password);
+    const currentUser = await createUserWithEmailAndPassword(auth, data.email, data.password);
+    if (currentUser.user) {
+      await updateProfile(currentUser.user, {
+        displayName: data.displayName,
+      });
+      await currentUser.user.reload();
+    }
     return {
       success:true,
       error: null
