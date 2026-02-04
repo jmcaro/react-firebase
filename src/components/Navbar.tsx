@@ -1,4 +1,4 @@
-import {LayoutDashboard, LogOut, MessageCircle, User} from "lucide-react";
+import {LayoutDashboard, LogOut, MessageCircle, User, AlarmClockIcon} from "lucide-react";
 import { NavLink } from "react-router";
 import { Button } from "./ui/button";
 import { useAuthActions } from "@/hooks/useAuthActions";
@@ -8,6 +8,7 @@ const navigation = [
     {name: "Dashboard", href: "/admin", icon: LayoutDashboard },
     {name: "Chat", href: "/admin/chat", icon: MessageCircle },
     {name: "Profile", href: "/admin/profile", icon: User },
+    {name: "Task", href: "/admin/tasks", icon: AlarmClockIcon },
 ]
 
 const Navbar = () => {

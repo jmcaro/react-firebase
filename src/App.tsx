@@ -10,6 +10,7 @@ import LoginPage from "./pages/auth/login.page"
 import RegisterPage from "./pages/auth/register.page"
 import HomePage from "./pages/public/home.page"
 import NotFoundPage from "./pages/public/not-found.page"
+import TaskPage from "./pages/admin/task.page"
 
 
 const App = () => {
@@ -21,6 +22,7 @@ const App = () => {
           <Route index element={<DashboardPage/>}/>
           <Route path="chat" element={<ChatPage/>} />
           <Route path="profile" element={<ProfilePage/>} />
+          <Route path="tasks" element={<TaskPage/>} />
 
         </Route>
         <Route path="auth" element={<AuthLayout/>}>

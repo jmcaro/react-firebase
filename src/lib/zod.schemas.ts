@@ -1,5 +1,6 @@
+
 import * as z from "zod";
-import { updateProfile } from 'firebase/auth';
+
 
 export const loginZodSchema = z.object({
     email: z.string().trim().pipe(z.email("Correo Invalido")),
@@ -25,7 +26,14 @@ export type registerZodSchemaType = z.infer<typeof registerZodSchema>;
 
 export const updateProfileZodScheme = z.object({
     displayName: z.string().min(3, "Nombres Requeridos").max(50, "Los nombres no deben tener más de 50 caracteres"),
-    photoURL: z.url().optional()
+    photoURL: z.union([z.url("Ingrese una URL valida"),z.literal("")]).optional(),
 });
 
 export type updateProfileZodSchemaType = z.infer<typeof updateProfileZodScheme>;
+
+export const taskZodSchema = z.object({
+    tittle: z.string().min(1, "Título Requerido").max(100, "Los títulos no deben tener más de 50 caracteres"),
+    description: z.string().max(500, "La descripción no debe tener más de 50 caracteres").optional(),
+});
+
+export type taskZodSchemaType = z.infer<typeof taskZodSchema>;

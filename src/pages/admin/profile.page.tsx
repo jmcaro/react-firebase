@@ -1,13 +1,18 @@
 import FormProfile from "@/components/profile/FormProfile"
-import { useProfileActions } from "@/hooks/useProfileActions"
+import { useUser } from "reactfire"
+
 
 const ProfilePage = () => {
-  const{loading, updateUserProfile} = useProfileActions();
+  const {data: user} = useUser()
+  if (!user) {
+    return <div className="text-red-500">Cargando...</div> 
+  }
   return (
     <div>
       <h1 className="text-2xl font-medium">Profile</h1>
-      <FormProfile/>
+      <FormProfile user={user}/>
     </div>
   )
 }
 export default ProfilePage
+

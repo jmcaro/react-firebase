@@ -9,8 +9,8 @@ const DashboardPage = () => {
   return (
     <div>
       <h1 className="text-center">Dashboard</h1>
-      <p>Welcome, {user?.displayName || "Guest"}</p>
-      <p>Email : {user?.email || "Not Provided"}</p>
+      <p>Welcome, {user!.displayName || "Guest"}</p>
+      <p>Email : {user!.email || "Not Provided"}</p>
       <Button variant={"destructive"} onClick={logout}>Sign Out</Button>
     </div>
   )
