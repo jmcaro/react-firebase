@@ -48,7 +48,7 @@ const LoginPage = () => {
         toast.error("Email o Contraseña invalido")
       }
     }
-    console.log(response)
+    //console.log(response)
   }
   return (
     <Card>

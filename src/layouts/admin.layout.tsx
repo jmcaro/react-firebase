@@ -5,11 +5,11 @@ import { useSigninCheck, useUser } from "reactfire"
 
 const AdminLayout = () => {
   const {status, data: signInCheckResult, hasEmitted} =useSigninCheck();
-  console.log(
+  /* console.log(
     status,
     signInCheckResult,
     hasEmitted
-  );
+  ); */
   
 if (status === "loading" || !hasEmitted) {
   return (

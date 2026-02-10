@@ -1,6 +1,7 @@
 import { createUserWithEmailAndPassword, GoogleAuthProvider, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile , type AuthError } from "firebase/auth";
 import { useState } from "react"
 import { useAuth } from "reactfire";
+import { useUserActions } from "./useUserActions";
 
 interface AuthActionResponse {
   success: boolean,
@@ -11,6 +12,7 @@ interface AuthActionResponse {
 export const useAuthActions = () => {
   const auth= useAuth();
   const [loading, setLoading] = useState(false);
+  const {creatOrUpdateUser} = useUserActions();
 
  ////////////////////
  const login = async (data:{email:string, password:string, displayName?:string}):Promise<AuthActionResponse> => {
@@ -46,6 +48,7 @@ export const useAuthActions = () => {
       await updateProfile(currentUser.user, {
         displayName: data.displayName,
       });
+      await creatOrUpdateUser(currentUser.user);
       await currentUser.user.reload();
     }
     return {
@@ -69,7 +72,8 @@ export const useAuthActions = () => {
   setLoading(true);
   try {
     const provider = new GoogleAuthProvider();
-    await signInWithPopup(auth,provider);
+    const data = await signInWithPopup(auth,provider);
+    await creatOrUpdateUser(data.user);
     return {
       success: true,
       error: null

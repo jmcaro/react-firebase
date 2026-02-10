@@ -3,11 +3,11 @@ import { useSigninCheck } from "reactfire";
 
 const AuthLayout = () => {
   const {status, data: signInCheckResult, hasEmitted} =useSigninCheck();
-  console.log(
+  /* console.log(
     status,
     signInCheckResult,
     hasEmitted
-  );
+  ); */
   
 if (status === "loading" || !hasEmitted) {
   return (

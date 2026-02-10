@@ -35,5 +35,9 @@ export const taskZodSchema = z.object({
     tittle: z.string().min(1, "Título Requerido").max(100, "Los títulos no deben tener más de 50 caracteres"),
     description: z.string().max(500, "La descripción no debe tener más de 50 caracteres").optional(),
 });
-
 export type taskZodSchemaType = z.infer<typeof taskZodSchema>;
+
+export const messageZodSchema = z.object({
+    text: z.string().trim().min(1,"Escriba algo por favor")
+})
+export type messageZodSchemaType = z.infer<typeof messageZodSchema>
