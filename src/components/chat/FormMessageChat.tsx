@@ -43,7 +43,7 @@ const FormMessageChat = ({roomId}:Props) => {
         })
     };
   return (
-    <Card>
+    <Card className="my-3">
       <CardContent>
         <form className="space-y-2" onSubmit={form.handleSubmit(onSubmit)}>
          

@@ -1,5 +1,6 @@
 import useRoomActions from "@/hooks/useRoomAction"
-import { Button } from "../ui/button";
+
+import RoomChat from "./RoomChat";
 
 interface Props {
     handleSetRoomId: (id:string)=>void
@@ -11,9 +12,7 @@ const ListRoomChat = ({handleSetRoomId}:Props) => {
     <div>
         {
             rooms.map((room)=>(
-                <Button key={room.id} onClick={()=>handleSetRoomId(room.id)}>
-                    {room.id}
-                </Button>
+                <RoomChat key={room.id} room={room} handleSetRoomId={handleSetRoomId} />
             ))
         }
     </div>

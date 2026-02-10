@@ -16,7 +16,7 @@ const MessagesChat = ({roomId}:Props) => {
         ))
       }
 
-        <pre>{JSON.stringify(messages,null,2)}</pre>
+       {/*  <pre>{JSON.stringify(messages,null,2)}</pre> */}
     </div>
   )
 }
